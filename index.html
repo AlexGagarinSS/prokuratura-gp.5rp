@@ -113,6 +113,147 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
 
 @media(max-width:1100px){.header-inner{grid-template-columns:1fr}nav{min-height:100px;margin-top:10px}.status{justify-self:start;margin-top:12px}main{grid-template-columns:1fr}}
 @media(max-width:680px){.emblem{width:75px;height:75px;font-size:32px}.brand h1{font-size:23px}.brand h2{font-size:15px}nav{grid-template-columns:1fr 1fr}.row,.row.three{grid-template-columns:1fr}main{padding:12px}.actions{grid-template-columns:1fr}.actions .spacer{display:none}}
+
+.office-theme-switch{padding:14px 18px 0}
+.office-theme-button{width:100%;border:1px solid var(--line);background:linear-gradient(145deg,#14120c,#0a0a08);color:var(--gold2);padding:12px 14px;cursor:pointer;font-family:Cinzel,serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:.35s ease}
+.office-theme-button:hover{border-color:var(--gold2);box-shadow:0 0 18px rgba(213,169,60,.16)}
+body.ogp-theme{--gold:#ff2a2a;--gold2:#ff5a5a;--gold-dark:#8c1111;--line:rgba(255,42,42,.28);--muted:#b88b8b;background:radial-gradient(circle at top right,rgba(255,0,0,.12),transparent 34%),radial-gradient(circle at bottom left,rgba(120,0,0,.10),transparent 38%),#070707}
+body.ogp-theme .office-theme-button{border-color:rgba(255,50,50,.65);color:#ff6b6b;background:linear-gradient(145deg,#240909,#0b0707);box-shadow:0 0 18px rgba(255,0,0,.18),inset 0 0 12px rgba(255,0,0,.04)}
+body.ogp-theme .office-theme-button:hover{box-shadow:0 0 26px rgba(255,0,0,.35),inset 0 0 14px rgba(255,0,0,.08)}
+body.ogp-theme .card,body.ogp-theme .staff-card,body.ogp-theme .law-card,body.ogp-theme .violation-item,body.ogp-theme .staff-stats div,body.ogp-theme .laws-count,body.ogp-theme .laws-sidebar,body.ogp-theme .law-viewer{border-color:rgba(255,42,42,.28)!important;box-shadow:0 0 18px rgba(255,0,0,.04)}
+body.ogp-theme .title,body.ogp-theme h3,body.ogp-theme .law-card h3,body.ogp-theme .staff-card h3,body.ogp-theme .law-viewer h2,body.ogp-theme .law-section-title,body.ogp-theme .law-chapter-title,body.ogp-theme .law-article-title{text-shadow:0 0 9px rgba(255,45,45,.22)}
+body.ogp-theme nav a.active-nav{background:rgba(255,42,42,.10);color:#ff6b6b;box-shadow:inset 3px 0 0 #ff2a2a}
+body.ogp-theme .btn,body.ogp-theme .action-btn,body.ogp-theme .add-violation,body.ogp-theme .law-link{border-color:rgba(255,42,42,.45);color:#ff6969}
+body.ogp-theme .btn:hover,body.ogp-theme .action-btn:hover,body.ogp-theme .add-violation:hover,body.ogp-theme .law-link:hover{background:rgba(255,42,42,.10);box-shadow:0 0 14px rgba(255,0,0,.14)}
+body.theme-transition,body.theme-transition *{transition:background-color .45s ease,background .45s ease,border-color .45s ease,color .45s ease,box-shadow .45s ease,text-shadow .45s ease!important}
+
+
+/* Улучшенная компоновка верхней панели */
+.header-inner{
+  grid-template-columns:360px minmax(520px,1fr) 220px;
+  grid-template-rows:auto auto;
+  column-gap:24px;
+  row-gap:12px;
+  min-height:170px;
+}
+
+.header-inner .brand{
+  grid-column:1;
+  grid-row:1 / 3;
+  align-self:center;
+}
+
+.office-theme-switch{
+  grid-column:2;
+  grid-row:1;
+  padding:0;
+  align-self:end;
+}
+
+.office-theme-button{
+  max-width:760px;
+  margin:0 auto;
+  display:block;
+  padding:14px 18px;
+  font-size:12px;
+  letter-spacing:.09em;
+}
+
+.header-inner nav{
+  grid-column:2;
+  grid-row:2;
+  min-height:88px;
+  height:auto;
+  border:1px solid rgba(213,169,60,.18);
+  background:rgba(8,8,7,.55);
+  box-shadow:inset 0 0 28px rgba(213,169,60,.025);
+}
+
+.header-inner nav a{
+  min-height:88px;
+  padding:12px 10px;
+}
+
+.header-inner .status{
+  grid-column:3;
+  grid-row:1 / 3;
+  align-self:center;
+  justify-self:end;
+}
+
+body.ogp-theme .header-inner nav{
+  border-color:rgba(255,42,42,.24);
+  box-shadow:inset 0 0 28px rgba(255,0,0,.035);
+}
+
+@media(max-width:1250px){
+  .header-inner{
+    grid-template-columns:300px minmax(430px,1fr);
+    grid-template-rows:auto auto auto;
+  }
+  .header-inner .brand{
+    grid-column:1;
+    grid-row:1 / 3;
+  }
+  .office-theme-switch{
+    grid-column:2;
+    grid-row:1;
+  }
+  .header-inner nav{
+    grid-column:2;
+    grid-row:2;
+  }
+  .header-inner .status{
+    grid-column:1 / 3;
+    grid-row:3;
+    justify-self:stretch;
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .header-inner .status div+div{
+    border-top:0;
+    border-left:1px solid rgba(213,169,60,.18);
+  }
+}
+
+@media(max-width:900px){
+  .header-inner{
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    padding:16px 18px;
+  }
+  .header-inner .brand,
+  .office-theme-switch,
+  .header-inner nav,
+  .header-inner .status{
+    grid-column:1;
+    grid-row:auto;
+  }
+  .header-inner .brand{
+    justify-content:center;
+    text-align:left;
+  }
+  .office-theme-switch{
+    margin-top:8px;
+  }
+  .header-inner nav{
+    grid-template-columns:repeat(2,1fr);
+    min-height:0;
+  }
+  .header-inner nav a{
+    min-height:82px;
+  }
+  .header-inner .status{
+    display:block;
+  }
+  .header-inner .status div+div{
+    border-left:0;
+    border-top:1px solid rgba(213,169,60,.18);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -122,13 +263,16 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
     <div class="emblem">⚖</div>
     <div><small>Department of Justice</small><h1>Прокуратура</h1><h2>штата Сан-Андреас</h2><p>Государственная информационная система</p></div>
   </div>
-  <nav>
+  <div class="office-theme-switch">
+  <button type="button" id="officeThemeToggle" class="office-theme-button">Офис Генерального Прокурора</button>
+</div>
+<nav>
     <a href="#" class="nav-page active-nav" data-page="generator"><span>🏛</span>Главная<small>Панель управления</small></a>
     <a href="#" class="nav-page" data-page="generator"><span>📁</span>Архив документов<small>База постановлений</small></a>
     <a href="#" class="nav-page" data-page="laws"><span>📖</span>Нормативная база<small>Законы и кодексы</small></a>
     <a href="#" class="nav-page" data-page="staff"><span>🛡</span>Служебный модуль<small>Сотрудники прокуратуры</small></a>
   </nav>
-  <div class="status"><div>Система активна <span class="dot"></span></div><div>Доступ: прокурор <span>♟</span></div></div>
+  <div class="status"><div>Система активна <span class="dot"></span></div><div>Доступ: прокурор Grapeseed <span>♟</span></div></div>
 </div>
 </header>
 
@@ -143,6 +287,11 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
         <option value="fine">Постановление о назначении штрафа</option>
         <option value="dismissal">Постановление об увольнении сотрудника при отсутствии начальства</option>
         <option value="arrestOrder">Ордер на арест</option>
+        <option value="oagTechnicalEdit" data-office-only="true" hidden>Внесение правок в постановление</option>
+<option value="oagIAOrder" data-office-only="true" hidden>Ордер IA</option>
+<option value="oagCancelDecree" data-office-only="true" hidden>Отмена Постановления</option>
+<option value="oagInterrogation" data-office-only="true" hidden>Постановление на допрос</option>
+<option value="oagFine" data-office-only="true" hidden>Штраф</option>
       </select>
     </div>
     <div class="divider"></div>
@@ -157,7 +306,7 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
     <div class="divider"></div>
   </div>
 
-  <div class="section"><h3>2. Сведения о сотруднике</h3>
+  <div class="section" id="employeeInfoSection"><h3>2. Сведения о сотруднике</h3>
     <div class="field">
       <label>Структура</label>
       <select id="structure">
@@ -167,7 +316,6 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
         <option value="ARMY">ARMY</option>
         <option value="EMS">EMS</option>
         <option value="GOV">GOV</option>
-        <option value="SASPA">SASPA</option>
       </select>
     </div>
     <div class="row">
@@ -181,7 +329,7 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
     <div id="violations"></div>
     <button type="button" class="add-violation" id="addViolation">＋ Добавить нарушение</button>
     <div class="row" style="margin-top:14px">
-      <div class="field"><label>Сумма штрафа</label><input id="fine" value="20.000$"></div>
+      <div class="field"><label>Сумма штрафа</label><input id="fine" value="$20.000"></div>
       <div class="field"><label>Срок оплаты, часов</label><input id="deadline" value="72"></div>
     </div>
     <div class="divider"></div>
@@ -203,14 +351,14 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
       <div class="field">
         <label>Должность руководителя структуры</label>
         <select id="structureHeadPosition">
-          <option value="Шефа">Шеф</option>
-          <option value="Главного Врач">Главный Врач</option>
-          <option value="Директора">Директор</option>
-          <option value="Шерифа">Шериф</option>
-          <option value="Генерала">Генерал</option>
-          <option value="Начальника Службы Безопасности">Начальник Службы Безопасности</option>
-          <option value="Главы Коллегии Адвокатов">Глава Коллегии Адвокатов</option>
-          <option value="Начальника Тюрьмы">Начальник Тюрьмы</option>
+          <option value="Шеф">Шеф</option>
+          <option value="Главный Врач">Главный Врач</option>
+          <option value="Директор">Директор</option>
+          <option value="Шериф">Шериф</option>
+          <option value="Генерал">Генерал</option>
+          <option value="Начальник Службы Безопасности">Начальник Службы Безопасности</option>
+          <option value="Глава Коллегии Адвокатов">Глава Коллегии Адвокатов</option>
+          <option value="Начальник Тюрьмы">Начальник Тюрьмы</option>
         </select>
       </div>
     </div>
@@ -240,6 +388,138 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
     <div class="divider"></div>
   </div>
 
+  <div class="section" id="oagIAOrderSection" style="display:none"><h3>Ордер IA</h3>
+<div class="row">
+<div class="field"><label>Номер ордера IA-</label><input id="iaNumber"></div>
+<div class="field"><label>Номер делопроизводства</label><input id="iaCase"></div>
+</div>
+</div>
+<div class="section" id="oagFineSection" style="display:none"><h3>3. Штраф OAG</h3>
+  <div class="field">
+    <label>Номер постановления OAG-</label>
+    <input id="oagFineNumber" value="0001">
+  </div>
+
+  <div id="oagFineViolations"></div>
+
+  <datalist id="oagLawSuggestions">
+    <option value="Уголовный Кодекс">
+    <option value="Административный Кодекс">
+    <option value="Этический Кодекс">
+    <option value="Дисциплинарный Кодекс">
+    <option value="Трудовой Кодекс">
+    <option value="Процессуальный Кодекс">
+    <option value="Дорожный Кодекс">
+    <option value="Закон о Federal Investigation Bureau">
+    <option value="Закон о региональных правоохранительных органах">
+    <option value="Закон о правовом статусе государственных служащих">
+    <option value="Закон о взаимодействии силовых структур">
+    <option value="Закон о Правительстве">
+  </datalist>
+
+  <button type="button" class="add-violation" id="addOagFineViolation">＋ Добавить нарушение</button>
+
+  <div class="row" style="margin-top:14px">
+    <div class="field">
+      <label>Сумма штрафа</label>
+      <input id="oagFineTotal" value="20.000$">
+    </div>
+    <div class="field">
+      <label>Срок оплаты, часов</label>
+      <input id="oagFineDeadline" value="72">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Discord для связи</label>
+    <input id="oagFineDiscord" value="alex.gagarin">
+  </div>
+
+  <div class="divider"></div>
+</div>
+
+<div class="section" id="oagInterrogationSection" style="display:none"><h3>3. Постановление на допрос</h3>
+  <div class="row">
+    <div class="field">
+      <label>Номер постановления OAG-</label>
+      <input id="interrogationOagNumber" value="0001">
+    </div>
+    <div class="field">
+      <label>Дата явки</label>
+      <input id="interrogationDate" type="date">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label>Время с</label>
+      <input id="interrogationTimeFrom" type="time" value="18:00">
+    </div>
+    <div class="field">
+      <label>Время по</label>
+      <input id="interrogationTimeTo" type="time" value="20:00">
+    </div>
+  </div>
+  <div class="field">
+    <label>Имя и фамилия сотрудника прокуратуры, проводящего допрос</label>
+    <input id="interrogationProsecutor" value="Alex Gagarin">
+  </div>
+  <div class="field">
+    <label>Discord для связи</label>
+    <input id="interrogationDiscord" value="alex.gagarin">
+  </div>
+  <div class="divider"></div>
+</div>
+
+<div class="section" id="oagCancelDecreeSection" style="display:none"><h3>3. Отмена постановления</h3>
+  <div class="row">
+    <div class="field">
+      <label>Номер постановления OAG-</label>
+      <input id="cancelOagNumber" value="000">
+    </div>
+    <div class="field">
+      <label>Номер отменяемого постановления DJP-</label>
+      <input id="cancelDjpNumber" value="000">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label>Имя и фамилия гражданина</label>
+      <input id="cancelCitizenName" placeholder="Ник">
+    </div>
+    <div class="field">
+      <label>Паспорт гражданина</label>
+      <input id="cancelCitizenPassport" placeholder="123456">
+    </div>
+  </div>
+  <div class="field">
+    <label>Подпись</label>
+    <input id="cancelSignature" value="Gagarin">
+  </div>
+  <div class="divider"></div>
+</div>
+
+<div class="section" id="oagTechnicalEditSection" style="display:none"><h3>3. Внесение правок в постановление</h3>
+    <div class="row">
+      <div class="field">
+        <label>Номер постановления OAG-</label>
+        <input id="oagNumber" value="0001">
+      </div>
+      <div class="field">
+        <label>Номер редактируемого постановления</label>
+        <input id="editedDecreeNumber" placeholder="Например: DJP-3154">
+      </div>
+    </div>
+    <div class="field">
+      <label>Имя и фамилия автора редактируемого постановления</label>
+      <input id="decreeAuthor" placeholder="Имя Фамилия">
+    </div>
+    <div class="field">
+      <label>Почта для связи</label>
+      <input id="oagDiscord" placeholder="alex.gagarin">
+    </div>
+    <div class="divider"></div>
+  </div>
+
   <div class="section"><h3>4. Контактные данные</h3>
     <div class="row"><div class="field"><label>Discord</label><input id="discord" value="alex.gagarin"></div>
     </div>
@@ -248,7 +528,23 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
 
   <div class="section"><h3>5. Должностное лицо</h3>
     <div class="row">
-      <div class="field"><label>Должность прокурора</label><input id="position" value="Старший прокурор"></div>
+      <div class="field">
+        <label>Должность прокурора</label>
+        <input id="position" type="hidden" value="Старший прокурор">
+
+        <div id="statePositionControl">
+          <input id="positionState" value="Старший прокурор">
+        </div>
+
+        <div id="oagPositionControl" style="display:none">
+          <select id="positionOag">
+            <option value="Помощник Генерального Прокурора">Помощник Генерального Прокурора</option>
+            <option value="Заместитель Генерального Прокурора">Заместитель Генерального Прокурора</option>
+            <option value="Первый Заместитель Генерального Прокурора">Первый Заместитель Генерального Прокурора</option>
+            <option value="Генеральный Прокурор">Генеральный Прокурор</option>
+          </select>
+        </div>
+      </div>
       <div class="field"><label>Имя и фамилия прокурора</label><input id="prosecutor" value="Alex Gagarin"></div>
     </div>
     <div class="field"><label>Подпись</label><input id="signature" value="A. Gagarin"></div>
@@ -286,7 +582,7 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
       <div><div class="title">📖 Нормативная база</div><p class="laws-subtitle">Кодексы, законы и иные нормативно-правовые акты штата Сан-Андреас</p></div>
       <div class="laws-count"><strong id="lawsCount">0</strong><span>Документов</span></div>
     </div>
-    <div class="laws-toolbar"><input id="lawsSearch" placeholder="Поиск по статье, номеру, слову или названию кодекса/закона"><select id="lawsCategory"><option value="">Все категории</option></select></div>
+    <div class="laws-toolbar"><input id="lawsSearch" placeholder="Поиск по статье, номеру, слову или названию документа"><select id="lawsCategory"><option value="">Все категории</option></select></div>
     <div class="laws-layout">
       <aside class="laws-sidebar"><div class="laws-sidebar-title">Разделы</div><button class="law-filter active" data-category="">Все документы</button><button class="law-filter" data-category="Кодексы">Кодексы</button><button class="law-filter" data-category="Законы">Законы</button><button class="law-filter" data-category="Положения">Положения</button><button class="law-filter" data-category="Приказы">Приказы</button><button class="law-filter" data-category="Инструкции">Инструкции</button></aside>
       <div>
@@ -356,19 +652,19 @@ mark{background:rgba(250,197,28,.32);color:#fff3bb;padding:0 2px}
   </section>
 </main>
 
-<footer><div class="footer-inner"><div><strong>⚖ © 2026 Прокуратура штата Сан-Андреас</strong><br>Department of Justice</div><div>★ Государственная информационная система by Alex Gagarin </div><div>Версия: 2.5.0<br>Защищённое соединение</div></div></footer>
+<footer><div class="footer-inner"><div><strong>⚖ © 2026 Прокуратура штата Сан-Андреас</strong><br>Department of Justice</div><div>★ Государственная информационная система</div><div>Версия: 2.5.0<br>Защищённое соединение</div></div></footer>
 <div class="toast" id="toast">BB-код скопирован</div>
 
 <script>
 const $=id=>document.getElementById(id);
-const ids=["decreeType","case","date","image","structure","person","passport","fine","deadline","criminalArticle","prisonTerm","prisonType","structureHeadPosition","executionDeadline","discord","position","prosecutor","signature","orderNumber","orderCaseNumber","orderArticle","orderPrisonTerm","orderPrisonType"];
+const ids=["decreeType","case","date","image","structure","person","passport","fine","deadline","criminalArticle","prisonTerm","prisonType","structureHeadPosition","executionDeadline","discord","position","prosecutor","signature","orderNumber","orderCaseNumber","orderArticle","orderPrisonTerm","orderPrisonType","oagNumber","editedDecreeNumber","decreeAuthor","oagDiscord","positionState","positionOag","iaNumber","iaCase","cancelOagNumber","cancelDjpNumber","cancelCitizenName","cancelCitizenPassport","cancelSignature","interrogationOagNumber","interrogationDate","interrogationTimeFrom","interrogationTimeTo","interrogationProsecutor","interrogationDiscord","oagFineNumber","oagFineDeadline","oagFineDiscord","oagFineTotal"];
 
 
 const codeOptions = [
   ["Уголовного","Уголовный кодекс"],
   ["Административного","Административный кодекс"],
   ["Этического","Этический кодекс"],
-  ["Дорожного Кодекса","Дорожный Кодекс"]
+  ["Дисциплинарного","Дисциплинарный кодекс"]
 ];
 
 function createViolation(article="15.5", code="Уголовного"){
@@ -427,6 +723,11 @@ function violationsPreview(){
   return "за нарушения: " + list.map(v=>
     `<b>${esc(v.article)}</b> ${esc(v.code)} Кодекса Штата SA`
   ).join("; ");
+}
+
+function dateNumeric(v){
+  if(!v) return "";
+  return v.split("-").reverse().join(".");
 }
 
 function dateRu(v){
@@ -519,9 +820,236 @@ return `[TABLE width="100%"]
 [/TABLE]`;
 }
 
+function buildOagTechnicalEditBB(){
+return `[TABLE width="100%"]
+[TR]
+[td][FONT=times new roman][IMG]https://i.imgur.com/iFRvSSU.png[/IMG][/FONT]
+[CENTER][FONT=times new roman][B][SIZE=5][COLOR=rgb(184, 49, 47)]Постановление Офиса Генерального прокурора OAG-№${$("oagNumber").value || "—"}[/COLOR][/SIZE][/B][/FONT][/CENTER]
+[JUSTIFY][FONT=times new roman][SIZE=5]
+[B]${$("position").value || "—"} ${$("prosecutor").value || "—"}[/B] руководствуясь Конституцией и другими нормативно-правовыми актами штата Сан-Андреас постановил:
+
+1. Обязать сотрудника прокуратуры [B]${$("decreeAuthor").value || "—"}[/B] внести правки технико-юридического характера в постановление [B]${$("editedDecreeNumber").value || "—"}[/B].
+
+2. Обязать сотрудника прокуратуры [B]${$("decreeAuthor").value || "—"}[/B] уведомить субъекта постановления [B]${$("editedDecreeNumber").value || "—"}[/B] о внесении правок технико-юридического характера в течение 12 часов после внесения изменений.
+
+3. После уведомления субъекта постановления сотруднику прокуратуры ${$("decreeAuthor").value || "—"} надлежит в течение 12 часов представить доказательства исполнения такового сотруднику Офиса Генерального прокурора [B]${$("prosecutor").value || "—"}[/B].
+
+4. Для связи с сотрудником прокуратуры используйте почту: [B]${$("oagDiscord").value || "—"}[/B]
+
+[I]Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может повлечь за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.[/I]
+
+[RIGHT]${dateRu($("date").value)}
+г. Лос-Сантос, Штат Сан-Андреас
+${$("position").value || "—"}
+${$("prosecutor").value || "—"}[/RIGHT][/SIZE][/FONT][/JUSTIFY][/td]
+[/TR]
+[/TABLE]`;
+}
+
+
+function buildOagIAOrderBB(){
+return `[TABLE width="100%"]
+[TR]
+[td width="100.0000%"][SIZE=5][FONT=times new roman][IMG alt="1620234237393.png"]https://i.imgur.com/iFRvSSU.png[/IMG][/FONT][/SIZE]
+[CENTER][SIZE=5][FONT=times new roman][B][COLOR=rgb(184, 49, 47)]Ордер Офиса Генерального прокурора [SIZE=5][FONT=times new roman][B][COLOR=rgb(184, 49, 47)]№[/COLOR][/B][/FONT][/SIZE]IA-${$("iaNumber").value || "ХХХХ"}[/COLOR][/B][/FONT][/SIZE][/CENTER]
+[SIZE=5][FONT=times new roman]
+Дата выдачи ордера: [B]${$("date").value ? $("date").value.split("-").reverse().join(".") : "xx.xx.xxxx"};[/B]
+Орган исполнения: [B]Прокуратура штата Сан-Андреас;[/B]
+Основания для авторизации ордера: [B]материалы делопроизводства прокуратуры №${$("iaCase").value || "ХХХ"};[/B]
+
+Пояснение к ордеру: разрешить инициировать расследование в отношении сотрудника [B]${$("structure").value || "[СТРУКТУРА]"} ${$("person").value || "[ИМЯ ФАМИЛИЯ]"} [${$("passport").value || "НОМЕР ПАСПОРТА"}]. [/B]Расширить полномочия сотрудников прокуратуры задействованных в ходе расследования, в целях сбора всей необходимой информации для вынесения соответствующего решения;
+
+ Срок действия ордера: [B]до окончания расследования.[/B]
+
+[B]Настоящий ордер вступает в силу с момента публикации на портале штата Сан-Андреас и может быть обжалован в установленном законом порядке.[/B]
+[RIGHT]
+${dateRu($("date").value)}
+г. Лос-Сантос, Штат Сан-Андреас
+${$("position").value || "[Ваша должность]"}
+${$("prosecutor").value || "[Имя Фамилия]"}[/RIGHT][/FONT][/SIZE][/td]
+[/TR]
+[/TABLE]
+[SIZE=5][FONT=times new roman][/FONT][/SIZE]`;
+}
+
+function buildOagCancelDecreeBB(){
+return `[TABLE width="100%"]
+[TR]
+[td][IMG]https://i.imgur.com/JnrDXRp.png[/IMG]
+
+[CENTER][B][COLOR=rgb(184, 49, 47)]Постановление офиса Генерального прокурора штата OAG-№${$("cancelOagNumber").value || "000"}[/COLOR][/B][/CENTER]
+[JUSTIFY][SIZE=4]${$("position").value || "Помощник Генерального Прокурора"} ${$("prosecutor").value || "Alex Gagarin"}, руководствуясь Конституцией и другими нормативно-правовыми актами штата Сан-Андреас постановил:
+
+[SIZE=4]1. Отменить постановление [B]DJP-№${$("cancelDjpNumber").value || "000"}[/B], выписанное на имя гражданина [B]${$("cancelCitizenName").value || "ник"} [${$("cancelCitizenPassport").value || "паспорт"}][/B]
+
+[B]*Постановление вступает в законную силу с момента публикации.[/B]
+ [/SIZE][/JUSTIFY]
+[RIGHT]${dateRu($("date").value)}
+г. Лос-Сантос, Штат Сан-Андреас
+${$("position").value || "Помощник Генерального Прокурора"}
+${$("prosecutor").value || "Alex Gagarin"}
+[FONT=tahoma][S][I]${$("cancelSignature").value || "Gagarin"}[/I][/S][/FONT][/RIGHT][/td]
+[/TR]
+[/TABLE]`;
+}
+
+function buildOagInterrogationBB(){
+return `[TABLE width="100%"]
+[TR]
+[td][FONT=times new roman][SIZE=5][IMG]https://i.imgur.com/iFRvSSU.png[/IMG][/SIZE][/FONT]
+[CENTER][FONT=times new roman][SIZE=5][/SIZE]
+[COLOR=rgb(184, 49, 47)][SIZE=5][B]Постановление Офиса Генерального прокурора OAG-№${$("interrogationOagNumber").value || "—"}[/B][/SIZE][/COLOR]
+[SIZE=5][/SIZE][/FONT][/CENTER]
+[FONT=times new roman][SIZE=5]${$("position").value || "—"} ${$("prosecutor").value || "—"} руководствуясь своими полномочиями, а также опираясь на действующие законодательные акты штата Сан-Андреас, постановил:
+
+ 1. Обязать сотрудника ${$("structure").value || "—"} ${$("person").value || "—"} [${$("passport").value || "—"}] явиться в Капитолий ${dateNumeric($("interrogationDate").value) || "—"} в период с ${$("interrogationTimeFrom").value || "—"} по ${$("interrogationTimeTo").value || "—"} для прохождения допроса у сотрудника прокуратуры ${$("interrogationProsecutor").value || "—"}, перед этим согласовав удобное обеим сторонам время встречи официальным письмом на электронную почту сотрудника прокуратуры.
+
+ 2. Обязанность уведомить сотрудника о настоящем постановлении, указанного в пункте 1, возлагаю на себя. 
+
+3. Для связи с сотрудником прокуратуры используйте почту: [B]${$("interrogationDiscord").value || "—"}@ls.gov[/B]
+
+[I]Согласовать время прибытия также необходимо в рамках установленного срока прибытия. Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может понести за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. [I]Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.[/I][/I][/SIZE][/FONT]
+[RIGHT]
+[FONT=times new roman][SIZE=5]${dateRu($("date").value)}
+ г. Лос-Сантос, Штат Сан-Андреас
+ ${$("position").value || "—"}
+ ${$("prosecutor").value || "—"}[/SIZE][/FONT]
+[SIZE=5][FONT=times new roman]${$("signature").value || "—"} [/FONT][/SIZE][/RIGHT][/td]
+[/TR]
+[/TABLE]`;
+}
+
+
+function parseOagMoney(value){
+  const digits=String(value||"").replace(/[^\d]/g,"");
+  return Number(digits||0);
+}
+
+function formatOagMoney(value){
+  return new Intl.NumberFormat("ru-RU")
+    .format(Math.max(0,Math.round(value)))
+    .replace(/\s/g,".")+"$";
+}
+
+function createOagFineViolation(article="15.5", law="Уголовный Кодекс"){
+  const item=document.createElement("div");
+  item.className="violation-item oag-fine-violation";
+
+  item.innerHTML=`
+    <button type="button" class="remove-violation" title="Удалить нарушение">×</button>
+    <div class="row">
+      <div class="field">
+        <label>Статья</label>
+        <input class="oag-fine-article" value="${article}" placeholder="Например: 15.5">
+      </div>
+      <div class="field">
+        <label>Нарушенный кодекс или закон</label>
+        <input class="oag-fine-law" list="oagLawSuggestions" value="${law}" placeholder="Введите название кодекса или закона">
+      </div>
+    </div>`;
+
+  item.querySelectorAll("input").forEach(el=>{
+    el.addEventListener("input",()=>{
+      render();
+    });
+    el.addEventListener("change",()=>{
+      render();
+    });
+  });
+
+  item.querySelector(".remove-violation").addEventListener("click",()=>{
+    const all=document.querySelectorAll(".oag-fine-violation");
+    if(all.length===1){
+      item.querySelector(".oag-fine-article").value="";
+      item.querySelector(".oag-fine-law").value="";
+    }else{
+      item.remove();
+    }
+    render();
+  });
+
+  $("oagFineViolations").appendChild(item);
+  updateOagFineTotal();
+}
+
+function getOagFineViolations(){
+  return [...document.querySelectorAll(".oag-fine-violation")].map(item=>({
+    article:item.querySelector(".oag-fine-article").value.trim() || "—",
+    law:item.querySelector(".oag-fine-law").value.trim() || "—"
+  }));
+}
+
+function updateOagFineTotal(){
+  // Сумма штрафа вводится отдельно один раз.
+  render();
+}
+
+function oagFineViolationsBB(){
+  const violations=getOagFineViolations();
+
+  if(violations.length===1){
+    const v=violations[0];
+    return `правонарушения, предусмотренного статьей [B]${v.article}[/B] [B]${v.law}[/B] Штата SA`;
+  }
+
+  const joined=violations.map(v =>
+    `[B]${v.article}[/B] [B]${v.law}[/B] Штата SA`
+  ).join(", ");
+
+  return `правонарушений, предусмотренных статьями ${joined}`;
+}
+
+function oagFineViolationsPreview(){
+  const violations=getOagFineViolations();
+
+  if(violations.length===1){
+    const v=violations[0];
+    return `правонарушения, предусмотренного статьей <b>${esc(v.article)}</b> <b>${esc(v.law)}</b> Штата SA`;
+  }
+
+  const joined=violations.map(v =>
+    `<b>${esc(v.article)}</b> <b>${esc(v.law)}</b> Штата SA`
+  ).join(", ");
+
+  return `правонарушений, предусмотренных статьями ${joined}`;
+}
+
+function buildOagFineBB(){
+return `[TABLE width="100%"]
+[TR]
+[td][FONT=times new roman][SIZE=5][IMG]https://i.imgur.com/iFRvSSU.png[/IMG][/SIZE][/FONT]
+[CENTER][FONT=times new roman][SIZE=5][/SIZE]
+[COLOR=rgb(184, 49, 47)][SIZE=5][B]Постановление Офиса Генерального прокурора OAG-№${$("oagFineNumber").value || "—"}[/B][/SIZE][/COLOR]
+[SIZE=5][/SIZE][/FONT][/CENTER]
+[JUSTIFY][FONT=times new roman][SIZE=5][B]${$("position").value || "—"} ${$("prosecutor").value || "—"}[/B] руководствуясь своими полномочиями, а также опираясь на действующие законодательные акты штата Сан-Андреас, постановил:
+
+1. Признать сотрудника [B]${$("structure").value || "—"} ${$("person").value || "—"} [${$("passport").value || "—"}][/B] виновным в совершении ${oagFineViolationsBB()}.
+
+2. Назначить сотруднику [B]${$("structure").value || "—"} ${$("person").value || "—"} [${$("passport").value || "—"}][/B] наказание в виде штрафа. Общий размер штрафа установить равным [B]${$("oagFineTotal").value || "0$"}[/B]. Срок на оплату штрафа установить на [B]${$("oagFineDeadline").value || "—"}[/B] часов с момента публикации настоящего постановления.
+
+3. Обязанность уведомить сотрудника о настоящем постановлении, указанного в пункте 1, возлагаю на себя.
+
+4. Для связи с сотрудником прокуратуры используйте почту: [B]${$("oagFineDiscord").value || "—"}@ls.gov[/B]
+[B]Примечание:[/B] Штраф может быть выплачен любому сотруднику прокуратуры.
+
+[I]Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может понести за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.[/I][/SIZE][/FONT][/JUSTIFY]
+[RIGHT][FONT=times new roman][SIZE=5]${dateRu($("date").value)}
+г. Лос-Сантос, Штат Сан-Андреас
+${$("position").value || "—"}
+${$("prosecutor").value || "—"}[/SIZE][/FONT]
+[SIZE=5][FONT=times new roman]${$("signature").value || "—"}[/FONT][/SIZE][/RIGHT][/td]
+[/TR]
+[/TABLE]`;
+}
+
 function buildBB(){
   if ($("decreeType").value === "dismissal") return buildDismissalBB();
   if ($("decreeType").value === "arrestOrder") return buildArrestOrderBB();
+  if ($("decreeType").value === "oagTechnicalEdit") return buildOagTechnicalEditBB();
+  if ($("decreeType").value === "oagIAOrder") return buildOagIAOrderBB();
+  if ($("decreeType").value === "oagCancelDecree") return buildOagCancelDecreeBB();
+  if ($("decreeType").value === "oagInterrogation") return buildOagInterrogationBB();
+  if ($("decreeType").value === "oagFine") return buildOagFineBB();
   return buildFineBB();
 }
 
@@ -580,9 +1108,102 @@ return `
 </div>`;
 }
 
+function buildOagTechnicalEditPreview(){
+return `
+<div style="border:1px solid #b8312f;padding:18px;line-height:1.7;font-family:'Times New Roman',serif;box-shadow:0 0 18px rgba(184,49,47,.12)">
+  <img src="https://i.imgur.com/iFRvSSU.png" style="display:block;max-width:100%;margin:0 auto 15px">
+  <div style="text-align:center;color:rgb(184,49,47);font-size:20px;font-weight:700;margin-bottom:20px">
+    Постановление Офиса Генерального прокурора OAG-№${esc($("oagNumber").value||"—")}
+  </div>
+  <p style="text-align:justify"><b>${esc($("position").value||"—")} ${esc($("prosecutor").value||"—")}</b> руководствуясь Конституцией и другими нормативно-правовыми актами штата Сан-Андреас постановил:</p>
+  <p>1. Обязать сотрудника прокуратуры <b>${esc($("decreeAuthor").value||"—")}</b> внести правки технико-юридического характера в постановление <b>${esc($("editedDecreeNumber").value||"—")}</b>.</p>
+  <p>2. Обязать сотрудника прокуратуры <b>${esc($("decreeAuthor").value||"—")}</b> уведомить субъекта постановления <b>${esc($("editedDecreeNumber").value||"—")}</b> о внесении правок технико-юридического характера в течение 12 часов после внесения изменений.</p>
+  <p>3. После уведомления субъекта постановления сотруднику прокуратуры ${esc($("decreeAuthor").value||"—")} надлежит в течение 12 часов представить доказательства исполнения сотруднику Офиса Генерального прокурора <b>${esc($("prosecutor").value||"—")}</b>.</p>
+  <p>4. Для связи с сотрудником прокуратуры используйте почту: <b>${esc($("oagDiscord").value||"—")}</b></p>
+  <p style="text-align:justify"><i>Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может повлечь за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.</i></p>
+  <div style="text-align:right;margin-top:25px">${esc(dateRu($("date").value))}<br>г. Лос-Сантос, Штат Сан-Андреас<br>${esc($("position").value||"—")}<br>${esc($("prosecutor").value||"—")}</div>
+</div>`;
+}
+
+function buildOagIAOrderPreview(){
+return `
+<div style="border:1px solid rgb(184,49,47);padding:18px;line-height:1.7;font-family:'Times New Roman',serif;box-shadow:0 0 18px rgba(184,49,47,.12)">
+  <img src="https://i.imgur.com/iFRvSSU.png" style="display:block;max-width:100%;margin:0 auto 15px">
+  <div style="text-align:center;color:rgb(184,49,47);font-size:20px;font-weight:700;margin-bottom:20px">
+    Ордер Офиса Генерального прокурора №IA-${esc($("iaNumber").value || "ХХХХ")}
+  </div>
+  <p>Дата выдачи ордера: <b>${esc($("date").value ? $("date").value.split("-").reverse().join(".") : "xx.xx.xxxx")};</b><br>
+  Орган исполнения: <b>Прокуратура штата Сан-Андреас;</b><br>
+  Основания для авторизации ордера: <b>материалы делопроизводства прокуратуры №${esc($("iaCase").value || "ХХХ")};</b></p>
+  <p>Пояснение к ордеру: разрешить инициировать расследование в отношении сотрудника
+  <b>${esc($("structure").value||"[СТРУКТУРА]")} ${esc($("person").value||"[ИМЯ ФАМИЛИЯ]")} [${esc($("passport").value||"НОМЕР ПАСПОРТА")}].</b>
+  Расширить полномочия сотрудников прокуратуры задействованных в ходе расследования, в целях сбора всей необходимой информации для вынесения соответствующего решения;</p>
+  <p>Срок действия ордера: <b>до окончания расследования.</b></p>
+  <p><b>Настоящий ордер вступает в силу с момента публикации на портале штата Сан-Андреас и может быть обжалован в установленном законом порядке.</b></p>
+  <div style="text-align:right;margin-top:25px">
+    ${esc(dateRu($("date").value))}<br>
+    г. Лос-Сантос, Штат Сан-Андреас<br>
+    ${esc($("position").value||"[Ваша должность]")}<br>
+    ${esc($("prosecutor").value||"[Имя Фамилия]")}
+  </div>
+</div>`;
+}
+
+function buildOagCancelDecreePreview(){
+return `
+<div style="border:1px solid rgb(184,49,47);padding:18px;line-height:1.7;font-family:'Times New Roman',serif;box-shadow:0 0 18px rgba(184,49,47,.12)">
+  <img src="https://i.imgur.com/JnrDXRp.png" style="display:block;max-width:100%;margin:0 auto 15px">
+  <div style="text-align:center;color:rgb(184,49,47);font-weight:700;margin-bottom:20px">
+    Постановление офиса Генерального прокурора штата OAG-№${esc($("cancelOagNumber").value||"000")}
+  </div>
+  <p style="text-align:justify">${esc($("position").value||"Помощник Генерального Прокурора")} ${esc($("prosecutor").value||"Alex Gagarin")}, руководствуясь Конституцией и другими нормативно-правовыми актами штата Сан-Андреас постановил:</p>
+  <p>1. Отменить постановление <b>DJP-№${esc($("cancelDjpNumber").value||"000")}</b>, выписанное на имя гражданина <b>${esc($("cancelCitizenName").value||"ник")} [${esc($("cancelCitizenPassport").value||"паспорт")}]</b></p>
+  <p><b>*Постановление вступает в законную силу с момента публикации.</b></p>
+  <div style="text-align:right;margin-top:25px">${esc(dateRu($("date").value))}<br>г. Лос-Сантос, Штат Сан-Андреас<br>${esc($("position").value||"Помощник Генерального Прокурора")}<br>${esc($("prosecutor").value||"Alex Gagarin")}<br><s><i>${esc($("cancelSignature").value||"Gagarin")}</i></s></div>
+</div>`;
+}
+
+function buildOagInterrogationPreview(){
+return `
+<div style="border:1px solid rgb(184,49,47);padding:18px;line-height:1.7;font-family:'Times New Roman',serif;box-shadow:0 0 18px rgba(184,49,47,.12)">
+  <img src="https://i.imgur.com/iFRvSSU.png" style="display:block;max-width:100%;margin:0 auto 15px">
+  <div style="text-align:center;color:rgb(184,49,47);font-size:20px;font-weight:700;margin-bottom:20px">
+    Постановление Офиса Генерального прокурора OAG-№${esc($("interrogationOagNumber").value||"—")}
+  </div>
+  <p>${esc($("position").value||"—")} ${esc($("prosecutor").value||"—")} руководствуясь своими полномочиями, а также опираясь на действующие законодательные акты штата Сан-Андреас, постановил:</p>
+  <p>1. Обязать сотрудника ${esc($("structure").value||"—")} ${esc($("person").value||"—")} [${esc($("passport").value||"—")}] явиться в Капитолий ${esc(dateNumeric($("interrogationDate").value)||"—")} в период с ${esc($("interrogationTimeFrom").value||"—")} по ${esc($("interrogationTimeTo").value||"—")} для прохождения допроса у сотрудника прокуратуры ${esc($("interrogationProsecutor").value||"—")}, перед этим согласовав удобное обеим сторонам время встречи официальным письмом на электронную почту сотрудника прокуратуры.</p>
+  <p>2. Обязанность уведомить сотрудника о настоящем постановлении, указанного в пункте 1, возлагаю на себя.</p>
+  <p>3. Для связи с сотрудником прокуратуры используйте почту: <b>${esc($("interrogationDiscord").value||"—")}@ls.gov</b></p>
+  <p><i>Согласовать время прибытия также необходимо в рамках установленного срока прибытия. Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может понести за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.</i></p>
+  <div style="text-align:right;margin-top:25px">${esc(dateRu($("date").value))}<br>г. Лос-Сантос, Штат Сан-Андреас<br>${esc($("position").value||"—")}<br>${esc($("prosecutor").value||"—")}<br>${esc($("signature").value||"—")}</div>
+</div>`;
+}
+
+function buildOagFinePreview(){
+return `
+<div style="border:1px solid rgb(184,49,47);padding:18px;line-height:1.7;font-family:'Times New Roman',serif;box-shadow:0 0 18px rgba(184,49,47,.12)">
+  <img src="https://i.imgur.com/iFRvSSU.png" style="display:block;max-width:100%;margin:0 auto 15px">
+  <div style="text-align:center;color:rgb(184,49,47);font-size:20px;font-weight:700;margin-bottom:20px">
+    Постановление Офиса Генерального прокурора OAG-№${esc($("oagFineNumber").value||"—")}
+  </div>
+  <p><b>${esc($("position").value||"—")} ${esc($("prosecutor").value||"—")}</b> руководствуясь своими полномочиями, а также опираясь на действующие законодательные акты штата Сан-Андреас, постановил:</p>
+  <p>1. Признать сотрудника <b>${esc($("structure").value||"—")} ${esc($("person").value||"—")} [${esc($("passport").value||"—")}]</b> виновным в совершении ${oagFineViolationsPreview()}.</p>
+  <p>2. Назначить сотруднику <b>${esc($("structure").value||"—")} ${esc($("person").value||"—")} [${esc($("passport").value||"—")}]</b> наказание в виде штрафа. Общий размер штрафа установить равным <b>${esc($("oagFineTotal").value||"0$")}</b>. Срок на оплату штрафа установить на <b>${esc($("oagFineDeadline").value||"—")}</b> часов с момента публикации настоящего постановления.</p>
+  <p>3. Обязанность уведомить сотрудника о настоящем постановлении, указанного в пункте 1, возлагаю на себя.</p>
+  <p>4. Для связи с сотрудником прокуратуры используйте почту: <b>${esc($("oagFineDiscord").value||"—")}@ls.gov</b><br><b>Примечание:</b> Штраф может быть выплачен любому сотруднику прокуратуры.</p>
+  <p><i>Обращаю внимание на то, что игнорирование данного постановления, а как следствие его неисполнение, может понести за собой наказание в рамках Уголовного Кодекса Штата San Andreas и иных нормативно-правовых актов. Постановление вступает в силу с момента публикации и может быть обжаловано в установленном Законом порядке.</i></p>
+  <div style="text-align:right;margin-top:25px">${esc(dateRu($("date").value))}<br>г. Лос-Сантос, Штат Сан-Андреас<br>${esc($("position").value||"—")}<br>${esc($("prosecutor").value||"—")}<br>${esc($("signature").value||"—")}</div>
+</div>`;
+}
+
 function buildPreview(){
   if ($("decreeType").value === "dismissal") return buildDismissalPreview();
   if ($("decreeType").value === "arrestOrder") return buildArrestOrderPreview();
+  if ($("decreeType").value === "oagTechnicalEdit") return buildOagTechnicalEditPreview();
+  if ($("decreeType").value === "oagIAOrder") return buildOagIAOrderPreview();
+  if ($("decreeType").value === "oagCancelDecree") return buildOagCancelDecreePreview();
+  if ($("decreeType").value === "oagInterrogation") return buildOagInterrogationPreview();
+  if ($("decreeType").value === "oagFine") return buildOagFinePreview();
   return buildFinePreview();
 }
 
@@ -591,6 +1212,16 @@ function updateDecreeForm(){
   $("fineSection").style.display = type === "fine" ? "" : "none";
   $("dismissalSection").style.display = type === "dismissal" ? "" : "none";
   $("orderSection").style.display = type === "arrestOrder" ? "" : "none";
+  $("oagTechnicalEditSection").style.display = type === "oagTechnicalEdit" ? "" : "none";
+  $("oagIAOrderSection").style.display = type === "oagIAOrder" ? "" : "none";
+  $("oagCancelDecreeSection").style.display = type === "oagCancelDecree" ? "" : "none";
+  $("oagInterrogationSection").style.display = type === "oagInterrogation" ? "" : "none";
+  $("oagFineSection").style.display = type === "oagFine" ? "" : "none";
+
+  // Данные сотрудника нужны для обычных документов и для Ордера IA.
+  $("employeeInfoSection").style.display =
+    (type === "oagTechnicalEdit" || type === "oagCancelDecree") ? "none" : "";
+
   render();
 }
 
@@ -599,10 +1230,33 @@ function render(){
   $("preview").innerHTML=buildPreview();
 }
 
-ids.forEach(id=>$(id).addEventListener("input",render));
+ids.forEach(id=>{
+  const el=$(id);
+  if(!el) return;
+  el.addEventListener("input",render);
+  el.addEventListener("change",render);
+});
+
+$("positionState").addEventListener("input",()=>{
+  $("position").value=$("positionState").value;
+  render();
+});
+
+$("positionOag").addEventListener("change",()=>{
+  $("position").value=$("positionOag").value;
+  render();
+});
 $("decreeType").addEventListener("change",updateDecreeForm);
 $("generate").addEventListener("click",render);
 $("clear").addEventListener("click",()=>{$("code").textContent="";$("preview").innerHTML="";});
+
+
+if($("addOagFineViolation")){
+  $("addOagFineViolation").addEventListener("click",()=>{
+    createOagFineViolation("","");
+    render();
+  });
+}
 
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
@@ -627,8 +1281,11 @@ $("download").addEventListener("click",()=>{
   const blob=new Blob([$("code").textContent],{type:"text/plain;charset=utf-8"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  const typeName = $("decreeType").value === "dismissal" ? "Увольнение" : ($("decreeType").value === "arrestOrder" ? "Ордер_AS" : "Штраф");
-  const number = $("decreeType").value === "arrestOrder" ? ($("orderNumber").value || "draft") : ($("case").value || "draft");
+  const typeName = $("decreeType").value === "dismissal" ? "Увольнение" :
+    ($("decreeType").value === "arrestOrder" ? "Ордер_AS" :
+    ($("decreeType").value === "oagTechnicalEdit" ? "OAG_Внесение_правок" : ($("decreeType").value === "oagCancelDecree" ? "OAG_Отмена_Постановления" : "Штраф")));
+  const number = $("decreeType").value === "arrestOrder" ? ($("orderNumber").value || "draft") :
+    ($("decreeType").value === "oagTechnicalEdit" ? ($("oagNumber").value || "draft") : ($("case").value || "draft"));
   a.download=`${typeName}-${number}.txt`;
   a.click();
   URL.revokeObjectURL(a.href);
@@ -2995,20 +3652,20 @@ a) В случае необходимости доставить подозре�
 Статья 7.2 Прекращение трудовых отношений по инициативе работодателя.
 
 Трудовые отношение могут быть прекращены работодателем в следующих случаях:
-1) Неоднократного нарушения правил внутреннего трудового распорядка организации;
-2) Недолжное исполнения работником своих обязанностей;
-3) Прогула рабочего дня;
-4) Появления работника на работе в состоянии алкогольного или наркотического опьянения;
-5) Разжигания конфликтов внутри и (или) между организациями;
-6) Отсутствие в Штате более 3 суток, без взятия отгула или отпуска;
-7) Постановлением, актом или иным документом, которое было выписано сотрудниками прокуратуры, Губернатором, Вице-Губернатором за отсутствием начальства в момент задержания и (или) ареста;
-8) Наличие наркозависимости тяжелой степени (20 и более единиц);
-9) В случае повторного выявления просроченной медицинской карты;
-10) Не прохождение работником стажировки;
-11) Профессиональная непригодность работника.
-12) Нарушения УК СА Штата Сан-Андреас.
+Неоднократного нарушения правил внутреннего трудового распорядка организации;
+Недолжное исполнения работником своих обязанностей;
+Прогула рабочего дня;
+Появления работника на работе в состоянии алкогольного или наркотического опьянения;
+Разжигания конфликтов внутри и (или) между организациями;
+Отсутствие в Штате более 3 суток, без взятия отгула или отпуска;
+Постановлением, актом или иным документом, которое было выписано сотрудниками прокуратуры, Губернатором, Вице-Губернатором за отсутствием начальства в момент задержания и (или) ареста;
+Наличие наркозависимости тяжелой степени (20 и более единиц);
+В случае повторного выявления просроченной медицинской карты;
+Не прохождение работником стажировки;
+Профессиональная непригодность работника.
+Нарушения УК СА Штата Сан-Андреас.
 Примечание: В случае установленными Уголовным Кодексом ст.5.10, прекращение трудовых отношений не применяется.
-13) Потеря связи (отсутствие работника на ЧП волне и/или спец. связи организации более 3 дней)
+Потеря связи (отсутствие работника на ЧП волне и/или спец. связи организации более 3 дней)
 Статья 7.3 Основания прекращения трудового договора:
 Прекращение трудовых отношений по инициативе работника;
 Прекращение трудовых отношений по инициативе работодателя;
@@ -3542,6 +4199,69 @@ renderStaff();
 
 createViolation("15.5","Уголовного");
 render();
+
+(function(){
+  const key="prosecutorOfficeTheme";
+  const btn=document.getElementById("officeThemeToggle");
+  function apply(mode){
+    const red=mode==="ogp";
+    document.body.classList.add("theme-transition");
+    document.body.classList.toggle("ogp-theme",red);
+
+    const employeeSection=$("employeeInfoSection");
+    const statePositionControl=$("statePositionControl");
+    const oagPositionControl=$("oagPositionControl");
+
+    if(employeeSection){
+      employeeSection.style.display =
+        $("decreeType").value === "oagTechnicalEdit" ? "none" : "";
+    }
+    if(statePositionControl) statePositionControl.style.display=red?"none":"";
+    if(oagPositionControl) oagPositionControl.style.display=red?"":"none";
+
+    if(red){
+      $("position").value=$("positionOag").value;
+    }else{
+      $("position").value=$("positionState").value;
+    }
+
+    const typeSelect=$("decreeType");
+    const stateValues=["fine","dismissal","arrestOrder"];
+    const officeValues=["oagTechnicalEdit","oagIAOrder","oagCancelDecree","oagInterrogation","oagFine"];
+
+    Array.from(typeSelect.options).forEach(option=>{
+      const isOffice=officeValues.includes(option.value);
+      option.hidden=red ? !isOffice : isOffice;
+      option.disabled=red ? !isOffice : isOffice;
+    });
+
+    if(red && !officeValues.includes(typeSelect.value)){
+      typeSelect.value=officeValues[0];
+    }
+
+    if(!red && !stateValues.includes(typeSelect.value)){
+      typeSelect.value=stateValues[0];
+    }
+
+    updateDecreeForm();
+
+    if(btn){
+      btn.textContent=red?"Прокуратура Штата":"Офис Генерального Прокурора";
+      btn.setAttribute("aria-pressed",String(red));
+    }
+    localStorage.setItem(key,red?"ogp":"state");
+    setTimeout(()=>document.body.classList.remove("theme-transition"),500);
+  }
+  apply(localStorage.getItem(key)==="ogp"?"ogp":"state");
+  if(btn) btn.addEventListener("click",()=>apply(document.body.classList.contains("ogp-theme")?"state":"ogp"));
+})();
+
+
+if($("oagFineViolations") && !$("oagFineViolations").children.length){
+  createOagFineViolation("15.5","Уголовный Кодекс");
+  updateOagFineTotal();
+}
+
 </script>
 </body>
 </html>
